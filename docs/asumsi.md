@@ -11,8 +11,8 @@ Varian saya (NIM 250202931, digit terakhir 1): tarif denda Rp 7.500 per hari, ba
 - Pertanyaan: 09:00-11:00 dan 11:00-13:00 pada aset yang sama bentrok atau tidak?
 - Keputusan: Tidak bentrok. Rentang dihitung setengah terbuka: mulai termasuk, selesai tidak termasuk.
 - Alasan: Aset yang dikembalikan tepat pukul 11:00 bisa langsung dipinjam orang berikutnya, sehingga jadwal tidak terbuang.
-- Dampak ke kode: `JadwalPeminjaman` (minggu 7). Dua peminjaman bentrok jika `mulaiA < selesaiB && mulaiB < selesaiA`.
-- Tes yang membuktikan: `BatasBentrokTest.selesaiSamaDenganMulai` (diisi minggu 7).
+- Dampak ke kode: `JadwalPeminjaman` . Dua peminjaman bentrok jika `mulaiA < selesaiB && mulaiB < selesaiA`.
+- Tes yang membuktikan: `BatasBentrokTest.selesaiSamaDenganMulai`.
 
 ## A-02: terlambat 1 menit atau 25 jam
 - Pertanyaan: Bagaimana denda dihitung bila keterlambatan bukan kelipatan hari?
@@ -26,7 +26,7 @@ Varian saya (NIM 250202931, digit terakhir 1): tarif denda Rp 7.500 per hari, ba
 - Keputusan: Boleh, selama rentang waktunya tidak bentrok (aturan A-01).
 - Alasan: Tidak ada alasan bisnis untuk melarang, misalnya ruang dipakai pagi lalu sore. Pembatasan sudah diatur oleh aturan bentrok dan kuota.
 - Dampak ke kode: `JadwalPeminjaman.ajukan` tidak menambah pengecekan khusus peminjam kembar.
-- Tes yang membuktikan: tes di folder `mahasiswa/` (diisi minggu 7).
+- Tes yang membuktikan: BatasBentrokTest.peminjamSamaAsetSamaTerpisahWaktuBoleh (lewat bentrok; ajukan diuji minggu 9).
 
 ## A-04: kondisi kembali lebih buruk tanpa saksi
 - Pertanyaan: Siapa menanggung biaya bila kondisi aset saat kembali lebih buruk dan tidak ada saksi?
@@ -53,8 +53,8 @@ Varian saya (NIM 250202931, digit terakhir 1): tarif denda Rp 7.500 per hari, ba
 - Pertanyaan: Apakah DITOLAK atau DIBATALKAN masih menempati jadwal? Apakah DIAJUKAN dihitung dalam kuota?
 - Keputusan: DITOLAK dan DIBATALKAN tidak menempati jadwal. DIAJUKAN, DISETUJUI, DIPINJAM, dan TERLAMBAT menempati jadwal. Kuota laptop hanya menghitung DISETUJUI dan DIPINJAM.
 - Alasan: Peminjaman yang sudah batal atau ditolak tidak perlu menghalangi orang lain. Kuota mengikuti aturan pasti nomor 5, sedangkan DIAJUKAN tetap menempati jadwal agar dua pengajuan tidak saling bertabrakan.
-- Dampak ke kode: `JadwalPeminjaman` (minggu 7).
-- Tes yang membuktikan: tes di folder `mahasiswa/` (diisi minggu 7).
+- Dampak ke kode: JadwalPeminjaman.bentrok hanya memeriksa peminjaman berstatus DIAJUKAN, DISETUJUI, DIPINJAM, atau TERLAMBAT. DIKEMBALIKAN juga tidak menempati jadwal karena aset sudah kembali.
+- Tes yang membuktikan: BatasBentrokTest.diajukanMenempatiJadwal, disetujuiDipinjamDanTerlambatMenempatiJadwal, ditolakTidakMenempatiJadwal, dibatalkanTidakMenempatiJadwal, dan dikembalikanTidakMenempatiJadwal.
 
 ## Asumsi lain
 
