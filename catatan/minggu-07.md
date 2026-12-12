@@ -17,9 +17,14 @@ Saya juga menulis 13 tes di `mahasiswa/BatasBentrokTest.java` untuk keputusan ba
 - `semuaUrutMulai` mengembalikan salinan supaya pemanggil tidak bisa mengubah daftar asli dari luar.
 
 ## Kendala
-(ISI SENDIRI: apa yang sulit dan bagaimana Anda mengatasinya, misalnya memahami rumus tumpang tindih
-atau cara kerja `Comparator` dan `groupingBy`.)
-
+- Editor VS Code menampilkan banyak garis merah pada `JadwalPeminjaman.java`, padahal kodenya sudah benar. Penyebabnya
+  ekstensi Java kehabisan memori (`OutOfMemoryError`), dan sebelumnya saya juga salah menulis `package` tanpa titik koma
+  dan salah huruf pada `import java.util.Set`. Saya mengatasinya dengan memperbaiki import, membersihkan workspace Java,
+  lalu memastikan kode lewat `scripts/uji.ps1`, bukan dari garis merah editor.
+- Tes dosen `Minggu07JadwalTest` sempat gagal pada dua kasus (`tumpangTindihSebagianBentrok` dan
+  `terkandungSepenuhnyaBentrok`) karena `bentrok` mengembalikan `false` padahal seharusnya `true`. Saya memeriksa
+  kondisi di dalam `bentrok` sampai hasilnya `BUILD SUCCESS`.
+  
 ## Penggunaan AI
 - Alat yang dipakai: Claude
 - Bagian yang dibantu AI: `JadwalPeminjaman` (empat method) dan `BatasBentrokTest`.
