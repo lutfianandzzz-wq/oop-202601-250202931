@@ -16,7 +16,12 @@ ada di `docs/uml/solid.md`. Semua diagram memakai Mermaid supaya tampil langsung
 - SOLID yang dipilih: OCP (hierarki `Aset` dan interface `AturanDenda`) dan DIP (`JdbcPeminjamanDAO` bergantung pada `AsetDAO`).
 
 ## Kendala
-(ISI SENDIRI: apa yang sulit saat membuat diagram, misalnya membedakan aggregation dan composition atau sintaks Mermaid.)
+Saya sempat bingung menentukan letak berkas, karena Class Diagram dan Sequence Diagram harus ada di `docs/uml/`, sedangkan
+catatan ada di `catatan/`. Saya juga ragu memilih alat: panduan membolehkan draw.io, PlantUML, atau Mermaid, dan saya
+memakai Mermaid karena diagramnya bisa ditulis sebagai teks dan tampil langsung di GitHub. Pratinjau Markdown bawaan
+VS Code tidak menggambar diagram Mermaid, jadi saya baru memastikan tampilannya setelah push ke GitHub. Satu hal lain yang
+membuat saya berpikir lebih lama adalah membedakan aggregation dan composition untuk `JadwalPeminjaman` dan `KatalogAset`.
+Saya memilih aggregation karena isinya dibuat di luar dan tetap bisa hidup tanpa jadwal atau katalog.
 
 ## Penggunaan AI
 - Alat yang dipakai: Claude
